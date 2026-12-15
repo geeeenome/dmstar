@@ -1,0 +1,8 @@
+# dmstar — GPU add-on dependencies
+# Install AFTER the base mode (core/full/debug) AND after CUDA toolkit is set up.
+# Usage: pip install -r requirements-gpu-addon.txt
+
+# numba-cuda: NVIDIA's maintained CUDA target for numba (the built-in target is deprecated).
+# No code changes required — it implements under the numba.cuda namespace.
+# See: https://numba.readthedocs.io/en/stable/cuda/overview.html
+numba-cuda

@@ -1,0 +1,41 @@
+# === dmstar Test Configuration — SURF4 E6 Input (CPU modes) ===
+# Based on CO-14228-E6-F77-1111/E6-EE11-F77-input config.
+# Uses 50k-read subset in tests/SURF4-fastq/ for regression testing.
+
+# --- CDS Region (SURF4 amplicon) ---
+cdn_template_cds_start: 110
+cdn_template_cds_end: 920
+
+# --- Template ---
+template_file_path: tests/SURF4-template/template-surf4.fasta
+
+# --- Input ---
+input_mode: fastq
+
+# --- Processing Modes (CPU defaults) ---
+ov_mode: numba_cpu_batch       # numba_cpu_batch (default, CPU) | numba_gpu (GPU)
+aln_mode: mappy                # mappy (default) | gpu_minimap (experimental)
+codon_anl_mode: numba_cpu_para # numba_cpu_para (default, CPU) | numba_gpu (GPU)
+
+# --- Merge Parameters ---
+ov_min_overlap: 30
+ov_max_mismatches_allowed: 0
+ov_edge_length_for_mismatches: 5
+
+# --- Alignment Parameters ---
+aln_min_aln_length: 20
+
+# --- Performance ---
+batch_size: 60000
+
+# --- Output Options ---
+output_merged_fastq: false
+output_failed_fastq: false
+output_aln_sam: false
+output_aln_blast: false
+output_db_csvgz: false
+
+# --- Misc ---
+skip_paired_length_match_check: false
+entry_read_error_allow_n: 0
+comments_to_this_run: test_cpu

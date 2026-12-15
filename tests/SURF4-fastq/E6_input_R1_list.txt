@@ -1,0 +1,2 @@
+tests/SURF4-fastq/E6_input_R1_20k.fastq.gz
+tests/SURF4-fastq/E6_input_R1_30k.fastq.gz

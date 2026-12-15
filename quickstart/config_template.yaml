@@ -1,0 +1,71 @@
+# ============================================================================
+# dmstar Configuration Template
+# ============================================================================
+# Copy this file and fill in the values for your experiment. 
+# All other parameters will use defaults.
+# For a working test example, see the tests/ directory.
+# For all available parameters, see: quickstart/config_template_all_parameters.yaml
+
+# ── CDS Region ──────────────────────────────────────────────────────────────
+# The coding sequence (CDS) region within your template FASTA.
+# Positions are 0-based, Python-style half-open [start:end).
+# 0 = start of the template sequence.
+
+cdn_template_cds_start: 0        # Start position of CDS in template (0-based)
+cdn_template_cds_end: null       # End position of CDS (exclusive). null = full template length.
+
+# ── Template ────────────────────────────────────────────────────────────────
+# Path to your reference template FASTA file (single sequence).
+# Can be absolute or relative to the working directory.
+
+template_file_path: "path/to/your/template.fasta"
+
+# ── Input Mode ──────────────────────────────────────────────────────────────
+# How input files are provided:
+#   fastq              — Standard paired-end: R1 + R2 FASTQ files (default)
+#   fastq_merged       — Pre-merged single FASTQ (set r1_file_path to merged file)
+#   fastq_paired_list  — Text file listing paired FASTQ paths (r1_list_path, r2_list_path)
+#   fastq_file_block   — Block-parallel mode: splits one R1+R2 pair across workers
+#   fastq_list_block   — Block-parallel mode: splits a list of pairs across workers
+
+input_mode: fastq
+
+# ── Processing Modes ────────────────────────────────────────────────────────
+# Merge (overlap) mode:
+#   numba_cpu_batch  — Parallel CPU merge (default, recommended)
+#   numba_gpu        — CUDA GPU merge
+#   [experimental] numba_cpu — Single-threaded CPU (for debugging only)
+
+ov_mode: numba_cpu_batch
+
+# Alignment mode:
+#   mappy            — minimap2 via Python mappy binding (default, recommended)
+
+aln_mode: mappy
+
+# Codon analysis mode:
+#   numba_cpu_para   — Parallel CPU codon counting (default, recommended)
+#   numba_gpu        — CUDA GPU codon counting
+
+codon_anl_mode: numba_cpu_para
+
+# ── Performance ─────────────────────────────────────────────────────────────
+# Batch size: number of read pairs processed per batch.
+# Larger = faster (better GPU utilization) but more memory.
+# 60000 is a good default for most systems.
+
+batch_size: 60000
+
+# ── Output Options ──────────────────────────────────────────────────────────
+# Output directory and naming.
+# Final output folder: {base_output_dir}/{out_folder_prefix}_{timestamp}
+#
+# NOTE: You can set these here, or pass them via command line to main_workflow.py.
+# It is recommended to leave them blank here and pass through CLI for easier
+# tracking of runs — but setting them in YAML works too.
+
+# base_output_dir: "output"
+# out_folder_prefix: "run"
+
+# ── Misc ────────────────────────────────────────────────────────────────────
+comments_to_this_run: ""

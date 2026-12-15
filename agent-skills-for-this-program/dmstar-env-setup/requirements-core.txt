@@ -1,0 +1,12 @@
+# dmstar — core mode dependencies
+# For: main_workflow.py, main_workflow_blocks.py (direct CLI usage)
+# Install: pip install -r requirements-core.txt
+
+numpy>=1.24
+pandas>=2.0
+numba>=0.58
+dnaio>=1.0
+mappy>=2.24
+biopython>=1.80
+PyYAML>=6.0
+tqdm>=4.60

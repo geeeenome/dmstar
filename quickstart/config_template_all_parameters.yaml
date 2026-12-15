@@ -1,0 +1,79 @@
+# ============================================================================
+# dmstar — All Configuration Parameters (Reference Template)
+# ============================================================================
+# This file lists EVERY configuration parameter supported by dmstar.
+# Parameters with sensible defaults are commented out.
+# Uncomment and modify only what you need.
+#
+# For a minimal config to get started, see: quickstart/config_template.yaml
+# For a working example, see the tests/ directory.
+
+# ── CDS Region ──────────────────────────────────────────────────────────────
+
+cdn_template_cds_start: 0        # Start position of CDS in template (0-based). 0 = start of template.
+cdn_template_cds_end: null       # End position of CDS (exclusive, 0-based). null = full template length.
+
+# ── Template ────────────────────────────────────────────────────────────────
+
+template_file_path: "path/to/your/template.fasta"  # Path to reference template FASTA (single sequence)
+
+# ── Input ───────────────────────────────────────────────────────────────────
+
+input_mode: fastq                # fastq | fastq_merged | fastq_paired_list | fastq_file_block | fastq_list_block
+
+# r1_file_path: null             # Path to R1 FASTQ file (set via CLI recommended)
+# r2_file_path: null             # Path to R2 FASTQ file (set via CLI recommended)
+# r1_list_path: null             # Path to .txt/.fqlist listing R1 FASTQ paths (for list modes)
+# r2_list_path: null             # Path to .txt/.fqlist listing R2 FASTQ paths (for list modes)
+
+# ── Processing Modes ────────────────────────────────────────────────────────
+
+ov_mode: numba_cpu_batch         # numba_cpu_batch (default) | numba_gpu | [experimental] numba_cpu
+aln_mode: mappy                  # mappy (default)
+codon_anl_mode: numba_cpu_para   # numba_cpu_para (default) | numba_gpu
+
+# ── Merge Parameters ────────────────────────────────────────────────────────
+
+# ov_min_overlap: 30             # Minimum overlap length (bp) for merging paired reads. Default: 30
+# ov_max_mismatches_allowed: 0   # Max mismatches in overlap region (Stage 1). 0 recommended for Numba modes. Default: 0
+# ov_edge_length_for_mismatches: 5  # Edge length (bp) where mismatches/Ns are trimmed rather than counted. Default: 5
+# ov_r1_5p_trim_length: 0       # Bases to trim from R1 5' end before merge. Default: 0
+# ov_r2_5p_trim_length: 0       # Bases to trim from R2 5' end before merge. Default: 0
+
+# ── Alignment Parameters ────────────────────────────────────────────────────
+
+# aln_min_aln_length: 20         # Minimum aligned length for valid alignment. Default: 20
+# aln_minimap_use_primary_only: true   # Use only primary alignment from minimap2. Default: true
+# aln_minimap_cli_n_threads: 1   # Threads for minimap2 CLI (-t flag). 1 = deterministic. Default: 1
+
+
+# ── Performance ─────────────────────────────────────────────────────────────
+
+batch_size: 60000                # Read pairs per batch. Larger = faster but more memory. Default: 1
+# benchmark_try_first_batches: 0 # Process only N batches (for benchmarking). 0 = all. Default: 0
+# entry_read_error_allow_n: 0   # FASTQ entry errors to tolerate before stopping. Default: 0
+
+# Block-parallel settings (for fastq_file_block / fastq_list_block modes):
+# block_max_workers: 3           # Number of parallel worker processes. Default: 3
+# block_max_retries: 0           # Max retries for failed blocks. Default: 0
+
+# ── Output Options ──────────────────────────────────────────────────────────
+# Final output folder: {base_output_dir}/{out_folder_prefix}_{timestamp}_{suffix}
+# NOTE: It is recommended to leave paths blank here and pass them via CLI
+# to main_workflow.py for easier tracking of runs.
+
+# base_output_dir: "output"      # Base directory for output. Default: "output"
+# out_folder_prefix: "run"       # Prefix for output folder name. Default: "run"
+# out_folder_suffix: null        # Suffix for output folder. null = auto-generate from modes. Default: null
+# output_merged_fastq: false     # Write merged reads as FASTQ. Default: false
+# output_failed_fastq: false     # Write failed-merge reads as FASTQ. Default: false
+# output_aln_sam: false          # Write alignments as SAM. Default: false
+# output_aln_blast: false        # Write alignments in BLAST format. Default: false
+# output_db_csvgz: false         # Write per-read results to gzipped CSV. Default: false
+# output_db_parquet: false       # [Experimental] Write per-read results to Parquet. Default: false
+
+# ── Misc ────────────────────────────────────────────────────────────────────
+
+# skip_paired_length_match_check: false  # Skip check that R1/R2 have same read count. Default: false
+# comments_to_this_run: null     # Free text comment stored in output config. Default: null
+# unstable_exp_mode: false       # Enable experimental modes. Default: false

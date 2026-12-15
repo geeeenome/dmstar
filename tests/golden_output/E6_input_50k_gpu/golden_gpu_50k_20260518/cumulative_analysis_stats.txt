@@ -1,0 +1,31 @@
+total_input_batch_alignments: 36381
+total_processed: 35008
+empty_alignments: 0
+alignments_with_indels: 0
+alignments_with_unmatched_lengths: 0
+alignments_with_n: 0
+alignments_end_before_cds: 19739
+alignments_start_after_cds: 0
+alignments_with_invalid_char: 0
+perfect_matches: 30365
+matched_length_with_mutations: 4643
+
+--- Input Files ---
+r1_file_path: tests/SURF4-fastq/E6_input_R1_50k.fastq.gz
+r2_file_path: tests/SURF4-fastq/E6_input_R2_50k.fastq.gz
+template_file_path: tests/SURF4-template/template-surf4.fasta
+overlap_mode: numba_gpu, alignment_mode: mappy, codon_analysis_mode: numba_gpu
+input_mode: fastq, template_file_path: tests/SURF4-template/template-surf4.fasta
+batch_size: 60000, last batch_num: 1
+
+--- Cumulative Timing Summary ---
+Total time spent fetching/preparing batches: 0.43s
+Total time spent merging reads:             3.85s
+Total time spent aligning sequences:        1.26s
+Total time spent analyzing mutations:       1.58s
+Total time spent writing success FASTQ:     0.00s
+Total time spent writing failed FASTQ:      0.00s
+Total time spent writing SAM:               0.00s
+Total time spent writing summary CSV (batch): 0.32s
+Total main loop duration:                   7.45s
+---------------------------------

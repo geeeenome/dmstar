@@ -1,0 +1,16 @@
+# dmstar — full mode dependencies
+# For: all published components including GUI and downstream scripts
+# Install: pip install -r requirements-full.txt
+
+numpy>=1.24
+pandas>=2.0
+numba>=0.58
+dnaio>=1.0
+mappy>=2.24
+biopython>=1.80
+PyYAML>=6.0
+tqdm>=4.60
+psutil>=5.9
+PySide6>=6.5
+matplotlib>=3.7
+seaborn>=0.12
